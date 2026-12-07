@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/check-audio.mjs && tsc -b && vite build && node scripts/seo-pages.mjs",
-    "ios": "npm run build && node scripts/native-dist.mjs && npx cap sync ios",
-    "android": "npm run build && node scripts/native-dist.mjs && npx cap sync android",
+    "ios": "VITE_STORE=1 npm run build && node scripts/native-dist.mjs && rm -f dist/assets/inline-*.js && npx cap sync ios",
+    "android": "VITE_STORE=1 npm run build && node scripts/native-dist.mjs && rm -f dist/assets/inline-*.js && npx cap sync android",
     "android:bundle": "npm run android && cd android && ./gradlew bundleRelease",
     "lint": "oxlint",
     "preview": "vite preview",

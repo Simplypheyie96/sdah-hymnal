@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import PaystackPop from '@paystack/inline-js'
 import { STORE, TIPS, giveTip, storeApp, tipPrices, type Tip } from '../lib/native'
 
 // The publishable key is meant to live in client code — it can only start a
@@ -29,7 +28,7 @@ function PaystackTipJar() {
   const amountOk = Number.isFinite(value) && value >= MIN_NAIRA
   const canGive = amountOk && looksLikeEmail(email) && status !== 'paying'
 
-  function give() {
+  async function give() {
     if (!canGive) return
     if (!PAYSTACK_KEY) {
       setStatus('error')
@@ -39,6 +38,8 @@ function PaystackTipJar() {
     setError('')
     setStatus('paying')
     try {
+      // loaded on demand, so the store apps (which never render this jar) carry no Paystack code
+      const { default: PaystackPop } = await import('@paystack/inline-js')
       const paystack = new PaystackPop()
       paystack.newTransaction({
         key: PAYSTACK_KEY,

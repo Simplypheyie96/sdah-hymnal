@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { storeApp } from '../lib/native'
 
 // Turning a website into a home-screen app.
 //
@@ -56,7 +57,8 @@ let installedThisTab = false
 const listeners = new Set<() => void>()
 const notify = () => listeners.forEach((l) => l())
 
-if (typeof window !== 'undefined') {
+// web only: the store apps install from the store
+if (!storeApp && typeof window !== 'undefined') {
   window.addEventListener('beforeinstallprompt', (e) => {
     // Suppress Chrome's own mini-infobar; we offer the prompt from a button
     // instead, so it appears where the reader actually asked to install.

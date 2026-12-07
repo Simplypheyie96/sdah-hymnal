@@ -5,7 +5,11 @@
 const cap = (globalThis as { Capacitor?: { isNativePlatform?: () => boolean; getPlatform?: () => string } })
   .Capacitor
 
-export const storeApp = Boolean(cap?.isNativePlatform?.())
+/* A build-time constant in store builds, so the bundler deletes the Paystack tip
+   jar, install banners and analytics instead of shipping them hidden (App Review 5.6). */
+declare const __STORE__: boolean
+const STORE_BUILD = typeof __STORE__ === 'boolean' && __STORE__
+export const storeApp = STORE_BUILD || Boolean(cap?.isNativePlatform?.())
 export const androidApp = storeApp && cap?.getPlatform?.() === 'android'
 export const iosApp = storeApp && !androidApp
 export const STORE = androidApp ? 'Google Play' : 'the App Store'

@@ -5,6 +5,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // store builds (npm run ios / android) delete web-only code: src/lib/native.ts
+  define: { __STORE__: JSON.stringify(process.env.VITE_STORE === '1') },
   // Honour the port handed to us by the environment (the preview harness
   // assigns one via PORT). Falls back to Vite's usual 5173 for a plain
   // `npm run dev`.
